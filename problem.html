@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Problem with Screenshots in AI Workflows — ClipoTxt</title>
+    <meta
+      name="description"
+      content="Why uploading screenshots to AI models creates unnecessary image-input token overhead, and how models without vision support require a local text extraction bridge."
+    />
+    <meta
+      name="keywords"
+      content="ClipoTxt, screenshot problem, image tokens, vision tokens, text-only LLM, OpenCode screenshot, local OCR, screenshot to text"
+    />
+    <meta name="author" content="Bharath Thommandru" />
+    <link rel="canonical" href="https://clipotxt.pages.dev/problem.html" />
+    <link rel="icon" href="assets/app_icon.png" type="image/png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/tokens.css?v=4" />
+    <link rel="stylesheet" href="assets/base.css?v=1" />
+    <link rel="stylesheet" href="assets/page/story.css?v=3" />
+    <style>
+      :root {
+        --ink: #060810;
+        --cream: #f1ecdf;
+        --mist: #b9c1d3;
+        --cobalt: #7890ff;
+        --brass: #d1a75f;
+        --line: rgba(206, 216, 246, 0.2);
+        --focus: #d1a75f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html, body {
+        background-color: var(--ink) !important;
+        color: var(--cream) !important;
+        font-family: var(--font-body, Inter, system-ui, sans-serif);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .prob-comp-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 16px;
+        font-size: 14px;
+      }
+      .prob-comp-table th, .prob-comp-table td {
+        padding: 14px 18px;
+        text-align: left;
+        border-bottom: 1px solid rgba(206, 216, 246, 0.12);
+      }
+      .prob-comp-table th {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--brass);
+        background: rgba(10, 14, 28, 0.6);
+      }
+      .prob-comp-table tr:hover td {
+        background: rgba(120, 144, 255, 0.04);
+      }
+      .prob-comp-table td:first-child {
+        font-weight: 500;
+        color: var(--cream);
+      }
+      .prob-comp-table td {
+        color: var(--mist);
+      }
+      .prob-tag-bad {
+        color: #f87171;
+        background: rgba(239, 68, 68, 0.12);
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-family: var(--font-mono);
+      }
+      .prob-tag-good {
+        color: #4ade80;
+        background: rgba(34, 197, 94, 0.12);
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-family: var(--font-mono);
+      }
+      @media (max-width: 720px) {
+        .prob-comp-table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body class="standalone-body">
+    <!-- Navigation Bar -->
+    <header class="page-nav">
+      <a class="page-nav-brand" href="index.html">
+        <img src="assets/app_icon.png" width="28" height="28" alt="ClipoTxt Logo" />
+        <span style="font-family: var(--font-display); font-size: 22px; letter-spacing: -0.01em;">ClipoTxt</span>
+      </a>
+      <nav class="page-nav-links">
+        <a href="index.html">Home</a>
+        <a href="problem.html" class="active">The Problem</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="index.html#tokens">Token Efficiency</a>
+        <a href="index.html#text-models">Text-Only Models</a>
+        <a href="index.html#ways">Features</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <a class="btn ghost" href="index.html" style="padding: 9px 18px; font-size: 13.5px;">&larr; Back to Home</a>
+        <a class="btn solid" href="index.html#start" style="padding: 9px 18px; font-size: 13.5px;">Download Free</a>
+      </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="mono">The Problem Analysis</div>
+      <h1>Screenshots trap your text. <em>Uploading images wastes tokens.</em></h1>
+      <p class="lead">
+        When working with modern AI tools, uploading raw screenshots can introduce unnecessary image-input token overhead, heavy image-encoding delays, and strict usage limit penalties. Worse still, many capable models available through developer CLI tools and local LLM runners do not support vision or image inputs at all.
+      </p>
+      <div class="page-hero-actions">
+        <a class="btn solid" href="how-it-works.html">See How ClipoTxt Solves This &rarr;</a>
+        <a class="btn ghost" href="how-it-works.html#demo">Explore How It Works &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Page Content Container -->
+    <main class="page-container">
+      <!-- Problem Breakdown Grid -->
+      <div class="prob-grid">
+        <article class="ct-glass-card prob-card">
+          <div class="prob-badge">
+            <span class="dot"></span>
+            <span>Image-Input Overhead</span>
+          </div>
+          <h3>Uploading screenshots introduces <em>unnecessary image processing.</em></h3>
+          <p>
+            When you attach a screenshot to a vision-capable AI model (such as GPT-4o, Claude 3.5 Sonnet, or Gemini 1.5 Pro), the host provider does not simply read text. The service slices your image into patches, passes them through a heavy vision transformer encoder, and charges additional image-input tokens for every visual tile.
+          </p>
+          <ul>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+              <span>Image-input token consumption varies significantly by provider, image resolution, and tiling algorithm.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+              <span>Even when you only need a 4-line terminal error or a 3-row tabular snippet, the entire multi-megabyte image is processed.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+              <span>Unnecessary image uploads contribute to rate limits, context window bloat, and slower request round-trips.</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="ct-glass-card prob-card">
+          <div class="prob-badge">
+            <span class="dot"></span>
+            <span>The Visionless LLM Barrier</span>
+          </div>
+          <h3>Many models in OpenCode &amp; local runtimes <em>do not support vision.</em></h3>
+          <p>
+            Developer workflows increasingly rely on specialized coding LLMs through CLI harnesses like OpenCode, as well as locally running environments like Ollama, LM Studio, and llama.cpp. A substantial fraction of these high-performance models (such as DeepSeek-Coder, Qwen2.5-Coder text variants, and Llama 3 text models) are purely text-based.
+          </p>
+          <ul>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+              <span>Text-only models reject image attachments outright or fail when asked to interpret visual inputs.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+              <span>Users are forced to manually transcribe code snippets, table columns, or console traces by hand.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+              <span>Valuable screen information remains locked inside raster pixels rather than being immediately accessible in the developer's prompt.</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Why Screenshot-to-Text Solves Both -->
+      <section style="margin-top: 36px;">
+        <div class="ct-glass-card" style="padding: clamp(28px, 4vw, 42px);">
+          <div class="teaser-badge">
+            <span class="dot"></span>
+            <span>The Local-First Solution</span>
+          </div>
+          <h2 style="font-family: var(--font-display); font-size: clamp(28px, 3.6vw, 44px); font-weight: 400; color: var(--cream); margin: 12px 0 16px;">
+            Why a practical <em>screenshot-to-text bridge</em> is the answer.
+          </h2>
+          <p style="color: var(--mist); font-size: 15.5px; line-height: 1.7; max-width: 860px; margin-bottom: 24px;">
+            Instead of sending raw screenshots across the cloud or abandoning text-only models, ClipoTxt performs local on-device OCR using RapidOCR / PP-OCRv4 with ONNX Runtime CPU. In a fraction of a second, the image pixels on your Windows clipboard are translated into clean, structured Markdown and copied straight back to your clipboard.
+          </p>
+
+          <!-- Comparison Table -->
+          <table class="prob-comp-table">
+            <thead>
+              <tr>
+                <th>Workflow Aspect</th>
+                <th>Standard Screenshot Upload</th>
+                <th>ClipoTxt Local-First Workflow</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vision Models (GPT-4o, Claude)</td>
+                <td><span class="prob-tag-bad">Heavy image tokens</span> Incurs image-input token charges &amp; tiling</td>
+                <td><span class="prob-tag-good">Normal text tokens</span> Avoids image uploads when text is sufficient</td>
+              </tr>
+              <tr>
+                <td>Text-Only Models (OpenCode, Ollama)</td>
+                <td><span class="prob-tag-bad">Blocked / Unsupported</span> Model cannot read or accept images</td>
+                <td><span class="prob-tag-good">100% Compatible</span> Paste structured text directly with Ctrl + V</td>
+              </tr>
+              <tr>
+                <td>Privacy &amp; Data Security</td>
+                <td><span class="prob-tag-bad">Uploaded to Cloud</span> Full screenshot transmitted to remote servers</td>
+                <td><span class="prob-tag-good">100% Local on CPU</span> Zero cloud telemetry, zero image uploads</td>
+              </tr>
+              <tr>
+                <td>Formatting &amp; Usability</td>
+                <td><span class="prob-tag-bad">Trapped in Pixels</span> AI must interpret noisy backgrounds and fonts</td>
+                <td><span class="prob-tag-good">Clean Markdown</span> Preserves tables, headers, and code blocks</td>
+              </tr>
+              <tr>
+                <td>User Action Required</td>
+                <td>File browse, drag-and-drop, wait for image upload</td>
+                <td>Press Win + Shift + S &rarr; Press Ctrl + V anywhere</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Next Steps & Navigation -->
+      <section class="page-footer-note">
+        <h3 style="font-family: var(--font-display); font-size: 28px; color: var(--cream); margin-bottom: 10px;">
+          Ready to see the <em>actual desktop workflow?</em>
+        </h3>
+        <p>
+          Learn how ClipoTxt detects screenshots, runs local OCR automatically without manual buttons, and copies clean Markdown ready for Ctrl + V.
+        </p>
+        <div class="btns">
+          <a class="btn solid" href="how-it-works.html">Explore How ClipoTxt Works &rarr;</a>
+          <a class="btn ghost" href="index.html#next">Try Interactive Product Demo</a>
+          <a class="btn ghost" href="index.html">Return to Homepage</a>
+        </div>
+      </section>
+
+      <!-- Founder & Community Card -->
+      <div class="founder-community-card" style="margin-top: 48px;">
+        <div class="fc-badge">Founder &amp; Community Message</div>
+        <h3>ClipoTxt — <em>Founded by Bharath Thommandru.</em></h3>
+        <p class="fc-quote">
+          "ClipoTxt is free to use and built to make screenshot-to-text workflows easier for everyone. Found it useful? Share it with your community or create a short Reel showing how you use it. Your feedback and support help the project grow."
+        </p>
+        <div class="fc-author">&mdash; Bharath Thommandru &bull; Creator of ClipoTxt</div>
+        <div class="fc-actions">
+          <a class="btn solid" href="index.html#start">Download ClipoTxt Free</a>
+          <a class="btn ghost" href="mailto:bharathtommandru1@gmail.com">Send Direct Feedback</a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="border-top: 1px solid var(--line); padding: 36px 40px; text-align: center; color: var(--mist); font-size: 13.5px; margin-top: 60px;">
+      <p style="margin-bottom: 8px;">
+        &copy; 2026 ClipoTxt &bull; Founded by Bharath Thommandru &bull; Local-first Windows Screenshot-to-Text Utility.
+      </p>
+      <p style="font-size: 12px; color: var(--c-muted);">
+        <a href="index.html" style="color: inherit; text-decoration: underline;">Home</a> &bull;
+        <a href="problem.html" style="color: inherit; text-decoration: underline;">The Problem</a> &bull;
+        <a href="how-it-works.html" style="color: inherit; text-decoration: underline;">How It Works</a> &bull;
+        <a href="index.html#tokens" style="color: inherit; text-decoration: underline;">Token Efficiency</a> &bull;
+        <a href="index.html#text-models" style="color: inherit; text-decoration: underline;">Text-Only Models</a> &bull;
+        <a href="index.html#faq" style="color: inherit; text-decoration: underline;">FAQ</a>
+      </p>
+    </footer>
+  </body>
+</html>

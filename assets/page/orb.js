@@ -22,7 +22,7 @@
   const DEF = {
     nodes: [
       { label: "WIN + SHIFT + S", x: 0.36, y: 0.092, weight: 1 },
-      { label: "SMART FORMAT", x: 0.747, y: 0.25, weight: 3 },
+      { label: "SMART FORMAT", x: 0.76, y: 0.32, weight: 3 },
       { label: "LOCAL PP-OCRV4", x: 0.19, y: 0.492, weight: 1.6 },
       { label: "INSTANT CTRL + V", x: 0.696, y: 0.509, weight: 0.8 },
     ],

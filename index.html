@@ -4,11 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>
-      ClipoTxt — Screenshot to Markdown &amp; Text Converter for Windows
+      ClipoTxt — Local Screenshot-to-Text Converter for Windows
     </title>
     <meta
       name="description"
-      content="Uploading images can consume a lot of tokens. ClipoTxt extracts screenshot text locally into clean, structured Markdown on your clipboard. Just press Ctrl + V in ChatGPT, Claude, or any editor. Windows utility founded by Bharath Thommandru."
+      content="ClipoTxt converts screenshots into clean, structured text using local OCR. Copy the result to your clipboard and paste it into your preferred tools and models."
+    />
+    <meta
+      name="keywords"
+      content="ClipoTxt, screenshot to text, screenshot OCR, local OCR, screenshot converter, image to text, Windows desktop utility, clipboard text extraction, OpenCode screenshot workflow, local LLM screenshot workflow"
     />
     <meta name="author" content="Bharath Thommandru" />
     <meta
@@ -19,11 +23,11 @@
     <meta property="og:site_name" content="ClipoTxt" />
     <meta
       property="og:title"
-      content="ClipoTxt — Screenshot to Markdown &amp; Text Converter for Windows"
+      content="ClipoTxt — Local Screenshot-to-Text Converter for Windows"
     />
     <meta
       property="og:description"
-      content="Uploading images can consume a lot of tokens. ClipoTxt extracts screenshot text locally into clean, structured Markdown on your clipboard. Just press Ctrl + V in ChatGPT, Claude, or any editor. Windows utility founded by Bharath Thommandru."
+      content="ClipoTxt converts screenshots into clean, structured text using local OCR. Copy the result to your clipboard and paste it into your preferred tools and models."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://clipotxt.pages.dev/" />
@@ -34,11 +38,11 @@
     <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
-      content="ClipoTxt — Screenshot to Markdown &amp; Text Converter for Windows"
+      content="ClipoTxt — Local Screenshot-to-Text Converter for Windows"
     />
     <meta
       name="twitter:description"
-      content="Uploading images can consume a lot of tokens. ClipoTxt extracts screenshot text locally into clean, structured Markdown on your clipboard. Just press Ctrl + V in ChatGPT, Claude, or any editor. Windows utility founded by Bharath Thommandru."
+      content="ClipoTxt converts screenshots into clean, structured text using local OCR. Copy the result to your clipboard and paste it into your preferred tools and models."
     />
     <meta
       name="twitter:image"
@@ -75,7 +79,7 @@
             "name": "ClipoTxt",
             "url": "https://clipotxt.pages.dev/",
             "logo": "https://clipotxt.pages.dev/assets/app_icon.png",
-            "description": "ClipoTxt is a Windows desktop utility founded by Bharath Thommandru. It extracts text from screenshots locally into structured Markdown on your clipboard, helping users avoid token-heavy image uploads and paste instantly with Ctrl + V.",
+            "description": "ClipoTxt is a local-first Windows desktop utility founded by Bharath Thommandru. It turns screenshots into clean, structured text using on-device OCR (RapidOCR / PP-OCRv4 ONNX Runtime CPU), helping users avoid unnecessary image uploads and bridging screenshot data to text-only models.",
             "founder": {
               "@type": "Person",
               "name": "Bharath Thommandru"
@@ -86,7 +90,7 @@
             "@id": "https://clipotxt.pages.dev/#website",
             "url": "https://clipotxt.pages.dev/",
             "name": "ClipoTxt",
-            "description": "Official website of ClipoTxt. Uploading images can consume a lot of tokens—ClipoTxt extracts screenshot text locally into clean Markdown so users can press Ctrl + V in ChatGPT, Claude, or any editor.",
+            "description": "Official website of ClipoTxt — Local Screenshot-to-Text Converter for Windows. Turn any screenshot into clean, usable text.",
             "publisher": {
               "@id": "https://clipotxt.pages.dev/#organization"
             }
@@ -96,8 +100,8 @@
             "@id": "https://clipotxt.pages.dev/#software",
             "name": "ClipoTxt",
             "applicationCategory": "UtilitiesApplication",
-            "operatingSystem": "Windows",
-            "description": "Uploading images can consume a lot of tokens. ClipoTxt extracts text from your screenshots locally, formats it into clean, structured Markdown, and copies it straight to your clipboard. Just press Ctrl + V wherever you work—in ChatGPT, Claude, or your favourite editor. Save image uploads, reduce unnecessary vision processing, and keep your workflow moving.",
+            "operatingSystem": "Windows 10, Windows 11",
+            "description": "ClipoTxt converts screenshots into clean, structured text using local OCR. Copy the result to your clipboard and paste it into your preferred tools and models. Avoid unnecessary image uploads to vision models and bridge screenshot workflows to text-only models in OpenCode and local LLM environments.",
             "publisher": {
               "@id": "https://clipotxt.pages.dev/#organization"
             }
@@ -116,6 +120,7 @@
     </script>
     <link rel="stylesheet" href="assets/tokens.css?v=4" />
     <link rel="stylesheet" href="assets/base.css?v=1" />
+    <link rel="stylesheet" href="assets/page/story.css?v=1" />
     <style>
       :root {
         --ink: #060810;
@@ -172,24 +177,14 @@
         align-items: center;
         justify-content: space-between;
         z-index: 6;
-      }
-      nav {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 84px;
-        padding: 0 40px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        z-index: 6;
         pointer-events: none;
       }
       .status {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
       .status .a {
         color: var(--mist);
@@ -207,25 +202,11 @@
       .links {
         display: flex;
         align-items: center;
-        gap: 30px;
-        font-size: 15px;
-        color: var(--mist);
-      }
-      .links a {
-        color: inherit;
-        text-decoration: none;
-        white-space: nowrap;
-      }
-      .links a:hover {
-        color: var(--cream);
-      }
-      .links {
-        display: flex;
-        align-items: center;
-        gap: 30px;
-        font-size: 15px;
+        gap: clamp(14px, 1.6vw, 26px);
+        font-size: 14.5px;
         color: var(--mist);
         pointer-events: none;
+        flex-wrap: nowrap;
       }
       .links a {
         color: inherit;
@@ -268,14 +249,7 @@
       .left {
         position: absolute;
         left: 40px;
-        top: 110px;
-        width: 520px;
-        z-index: 5;
-      }
-      .left {
-        position: absolute;
-        left: 40px;
-        top: 110px;
+        top: clamp(108px, 14vh, 128px);
         width: 520px;
         z-index: 5;
         pointer-events: none;
@@ -297,23 +271,12 @@
       .right {
         position: absolute;
         right: 40px;
-        top: clamp(80px, 10vh, 104px);
+        top: clamp(96px, 12vh, 120px);
         width: clamp(360px, 34vw, 480px);
         display: flex;
         flex-direction: column;
         align-items: flex-end;
-        gap: clamp(6px, 1vh, 10px);
-        z-index: 5;
-      }
-      .right {
-        position: absolute;
-        right: 40px;
-        top: clamp(80px, 10vh, 104px);
-        width: clamp(360px, 34vw, 480px);
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: clamp(6px, 1vh, 10px);
+        gap: 10px;
         z-index: 5;
         pointer-events: none;
       }
@@ -332,12 +295,7 @@
       .right .btns {
         display: flex;
         gap: 12px;
-        margin-top: clamp(58px, 8.2vh, 88px);
-      }
-      .right .btns {
-        display: flex;
-        gap: 12px;
-        margin-top: clamp(58px, 8.2vh, 88px);
+        margin-top: 14px;
         pointer-events: none;
       }
       .right .btns a {
@@ -348,15 +306,15 @@
       }
       @media (min-width: 1001px) and (max-height: 740px) {
         .right {
-          top: 72px;
+          top: 84px;
           width: clamp(400px, 36vw, 490px);
-          gap: 6px;
+          gap: 8px;
         }
         .right p {
-          line-height: 1.44;
+          line-height: 1.4;
         }
         .right .btns {
-          margin-top: 48px;
+          margin-top: 10px;
         }
       }
       .word {
@@ -752,8 +710,7 @@
         On your phone? ClipoTxt runs on your Windows PC.
       </div>
       <p class="pc-p">
-        It's a free local OCR utility for Windows 10 and 11 (64-bit). Send
-        yourself the link and open it on your PC to install.
+        Turn any screenshot into clean, usable text. ClipoTxt is a free, local-first OCR utility for Windows 10 and 11 (64-bit). Send yourself the link and open it on your PC to install.
       </p>
       <div class="pc-row">
         <button type="button" class="pc-b solid" id="pcShare">
@@ -844,10 +801,10 @@
         <div id="orb"></div>
         <div class="tcap" aria-live="polite">
           <div id="t1">Screenshots trap your text.</div>
-          <div id="t2">ClipoTxt sets <em>it</em> free.</div>
+          <div id="t2">Turn any screenshot into <em>clean, usable text.</em></div>
         </div>
         <nav class="fade">
-          <div style="display: flex; align-items: center; gap: 12px">
+          <div style="display: flex; align-items: center; gap: 12px; flex-shrink: 0">
             <img
               src="assets/app_icon.png"
               width="30"
@@ -861,45 +818,46 @@
             </div>
           </div>
           <div class="links">
-            <a href="#now">Architecture</a><a href="#ways">Features</a
+            <a href="problem.html">The Problem</a><a href="how-it-works.html">How It Works</a
+            ><a href="#tokens">Token Efficiency</a
+            ><a href="#text-models">Text-Only Models</a
+            ><a href="#ways">Features</a
             ><a href="#setup">Setup</a><a href="#faq">FAQ</a
-            ><a href="#feedback">Feedback</a
-            ><a class="btn ghost" href="#ways">Get ClipoTxt</a>
+            ><a class="btn ghost" href="#start">Get ClipoTxt</a>
           </div>
         </nav>
         <div class="left fade" id="left">
-          <div class="kicker mono">On-Device OCR, Judged Differently</div>
-          <h1>Snip it. ClipoTxt <em>pastes it.</em></h1>
+          <div class="kicker mono">Capture. Extract. Paste.</div>
+          <h1>Turn any screenshot into <em>clean, usable text.</em></h1>
         </div>
         <div class="right fade" id="right">
           <p>
-            Uploading images can consume a lot of tokens. ClipoTxt extracts text
-            from your screenshots locally, formats it into clean, structured
-            Markdown, and copies it straight to your clipboard. Just press
-            **Ctrl + V** wherever you work.
-            <span style="white-space: nowrap">Ctrl + V</span> in ChatGPT,
-            Claude, or your favourite editor.
+            ClipoTxt captures your screen, extracts its content locally,
+            formats it into clean, structured Markdown, and copies the result
+            straight to your clipboard. Just press
+            <span style="white-space: nowrap"><kbd>Ctrl</kbd> + <kbd>V</kbd></span>
+            wherever you work.
           </p>
           <p class="hero-sub">
-            Save image uploads. Reduce unnecessary vision processing. Keep your
-            workflow moving.
+            Capture. Extract. Paste. Local on-device OCR with zero cloud telemetry.
           </p>
           <div class="btns">
-            <a class="btn solid" href="#ways">Pick your download</a>
+            <a class="btn solid" href="#start">Download ClipoTxt Free</a>
+            <a class="btn ghost" href="how-it-works.html">See How It Works</a>
           </div>
         </div>
       </section>
     </div>
+
+    <!-- Section 2: Interactive Product Demonstration (immediately follows hero track for golden ball handoff) -->
     <section class="next" id="next" aria-labelledby="nextTitle">
       <div class="next-head">
-        <div class="mono">How it helps</div>
+        <div class="mono">Interactive Product Demonstration</div>
         <h2 class="serif" id="nextTitle">
-          Capture once, then <em>just press paste.</em>
+          Experience the workflow <em>first-hand.</em>
         </h2>
         <p>
-          Automatic clipboard monitoring detects your screenshot instantly.
-          Local PP-OCRv4 and Smart Format Mode preserve structure so you never
-          retype again.
+          Try the three-step workflow right in your browser: Click the capture area, watch local OCR extract the structure automatically, and press Ctrl + V (or tap Paste Text) to insert into the simulated editor.
         </p>
       </div>
       <div class="lesson">
@@ -911,12 +869,11 @@
               data-step-idx="0"
               aria-current="step"
             >
-              <div class="st-top"><span class="t mono">Active</span></div>
-              <h3 class="serif">First time, it <em>detects instantly.</em></h3>
+              <div class="st-top"><span class="t mono">Stage 01</span></div>
+              <h3 class="serif">Capture <em>Selection</em></h3>
               <p>
-                Click the workspace capture region (simulating <kbd>Win</kbd> +
-                <kbd>Shift</kbd> + <kbd>S</kbd>) and watch ClipoTxt intercept
-                the screenshot cleanly.
+                Click the sample region (simulating <kbd>Win</kbd> +
+                <kbd>Shift</kbd> + <kbd>S</kbd>) to capture the table.
               </p>
             </button>
           </li>
@@ -927,14 +884,12 @@
               data-step-idx="1"
               aria-current="false"
             >
-              <div class="st-top"><span class="t mono">02</span></div>
+              <div class="st-top"><span class="t mono">Stage 02</span></div>
               <h3 class="serif">
-                Next millisecond, <em>local OCR extracts.</em>
+                Automatic <em>Local OCR</em>
               </h3>
               <p>
-                Markdown. Clipboard detection automatically runs RapidOCR
-                PP-OCRv4 locally on CPU, copies clean Markdown, and displays a
-                completion notification.
+                ClipoTxt automatically runs RapidOCR PP-OCRv4 locally on CPU, copies clean Markdown, and prepares your clipboard.
               </p>
             </button>
           </li>
@@ -945,12 +900,11 @@
               data-step-idx="2"
               aria-current="false"
             >
-              <div class="st-top"><span class="t mono">03</span></div>
-              <h3 class="serif">Immediately, <em>paste anywhere.</em></h3>
+              <div class="st-top"><span class="t mono">Stage 03</span></div>
+              <h3 class="serif">Instant <em>Paste (Ctrl + V)</em></h3>
               <p>
-                Focus the simulated editor and press <kbd>Ctrl</kbd> +
-                <kbd>V</kbd>
-                (or tap Paste Text) to drop in formatted Markdown.
+                Focus the prompt composer and press <kbd>Ctrl</kbd> +
+                <kbd>V</kbd> (or tap Paste Text on mobile) to paste clean Markdown.
               </p>
             </button>
           </li>
@@ -961,17 +915,142 @@
         <div class="a-status" id="aStatus" aria-live="polite"></div>
       </div>
     </section>
+
+    <!-- Section 3: Token Efficiency -->
+    <section class="story-sec" id="tokens" aria-labelledby="tokensTitle">
+      <div class="story-head">
+        <div class="mono">Token-Consumption Benefit</div>
+        <h2 id="tokensTitle">Avoid unnecessary image uploads. <em>Keep text efficient.</em></h2>
+        <p>
+          When screenshots are uploaded directly to vision-capable AI models, image processing may consume additional image-input tokens or contribute to usage limits. ClipoTxt provides a clean, text-first alternative.
+        </p>
+      </div>
+
+      <div class="tc-grid">
+        <article class="ct-glass-card tc-card vision">
+          <div class="tc-head">
+            <span class="tc-title">Direct Screenshot Upload (Vision Flow)</span>
+            <span class="tc-chip warn">High Overhead</span>
+          </div>
+          <ul class="tc-items">
+            <li class="neg">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/></svg>
+              <span><b>Image-Input Token Consumption:</b> Vision models divide images into patches, consuming extra image-input tokens depending on provider and resolution.</span>
+            </li>
+            <li class="neg">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/></svg>
+              <span><b>Strict Visual Rate Limits:</b> Vision queries frequently count against tighter visual request limits and higher pricing tiers.</span>
+            </li>
+            <li class="neg">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/></svg>
+              <span><b>Slower Time-To-First-Token:</b> Uploading and encoding image patches across the cloud network adds round-trip latency.</span>
+            </li>
+            <li class="neg">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/></svg>
+              <span><b>Unnecessary For Text:</b> If the screenshot simply contains code, an error message, or a table, sending raw pixels is inefficient.</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="ct-glass-card tc-card clipo">
+          <div class="tc-head">
+            <span class="tc-title">ClipoTxt Local Extraction Flow</span>
+            <span class="tc-chip opt">Text-First Efficiency</span>
+          </div>
+          <ul class="tc-items">
+            <li class="pos">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span><b>Avoid Unnecessary Image Uploads:</b> When extracted text is sufficient, paste clean text directly and skip image upload entirely.</span>
+            </li>
+            <li class="pos">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span><b>Potentially Reduce Token Consumption:</b> Avoid image-input token charges by sending standard text instead of visual tiles.</span>
+            </li>
+            <li class="pos">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span><b>Continue Using Normal Text Input:</b> Work seamlessly inside regular chat prompts, terminal CLI prompts, and code editors.</span>
+            </li>
+            <li class="pos">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span><b>Clean Structured Markdown:</b> Preserves headers, code fences, and tables so your model receives clean, machine-readable syntax.</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="tc-honest-banner">
+        <strong>Accurate &amp; Honest Explanation</strong>
+        ClipoTxt does not promise a fixed amount of tokens saved, nor does it claim to bypass AI usage limits or eliminate all token consumption. Pasted text still consumes normal text tokens according to your model's tokenizer. ClipoTxt simply provides an efficient way to avoid unnecessary image uploads and reduce image-input token consumption when extracted text is all your model needs.
+      </div>
+    </section>
+
+    <!-- Section 6: Text-Only Model Compatibility -->
+    <section class="story-sec" id="text-models" aria-labelledby="textModelsTitle">
+      <div class="story-head">
+        <div class="mono">Text-Only Model Compatibility</div>
+        <h2 id="textModelsTitle">A practical bridge for models <em>without vision.</em></h2>
+        <p>
+          Some models available through OpenCode and locally running LLM environments do not support image or vision inputs. ClipoTxt provides the missing clipboard bridge.
+        </p>
+      </div>
+
+      <div class="tm-bridge-display">
+        <div class="tm-bridge-diagram" aria-label="Screenshot to text-only model bridge workflow">
+          <div class="tm-node"><span>Screenshot</span></div>
+          <span class="tm-arrow">&rarr;</span>
+          <div class="tm-node hl"><span>Local OCR</span></div>
+          <span class="tm-arrow">&rarr;</span>
+          <div class="tm-node"><span>Clean Text</span></div>
+          <span class="tm-arrow">&rarr;</span>
+          <div class="tm-node hl"><span>Clipboard</span></div>
+          <span class="tm-arrow">&rarr;</span>
+          <div class="tm-node"><span>Text-only Model</span></div>
+        </div>
+
+        <div class="tm-steps-grid">
+          <div class="tm-step-item">
+            <span class="tm-step-idx">STEP 1</span>
+            <h4>Capture a Screenshot</h4>
+            <p>Capture any terminal error, documentation, or data table using <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>.</p>
+          </div>
+
+          <div class="tm-step-item">
+            <span class="tm-step-idx">STEP 2</span>
+            <h4>Extract Content Locally</h4>
+            <p>ClipoTxt processes the screenshot locally using RapidOCR PP-OCRv4 with ONNX Runtime CPU.</p>
+          </div>
+
+          <div class="tm-step-item">
+            <span class="tm-step-idx">STEP 3</span>
+            <h4>Copy Extracted Result</h4>
+            <p>The extracted text and structured Markdown is automatically copied straight to your clipboard.</p>
+          </div>
+
+          <div class="tm-step-item">
+            <span class="tm-step-idx">STEP 4</span>
+            <h4>Paste in Preferred Model</h4>
+            <p>Press <kbd>Ctrl</kbd> + <kbd>V</kbd> inside your text-based model or local LLM in OpenCode, Ollama, or LM Studio.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tm-clarity-box">
+        <b>Real-World Compatibility:</b> Tools like OpenCode and locally hosted LLMs (such as DeepSeek Coder, Llama 3, or Qwen running on CPU/GPU) often lack native vision encoders. ClipoTxt lets these text-only models work with screenshot-derived textual content through the ordinary clipboard workflow without requiring special plugins or proprietary integrations. <i>Note: ClipoTxt does not give text-only models visual understanding of the original image (such as colors or visual aesthetics) — it delivers the extracted text, structured tables, and code so the model can understand and act on the information.</i>
+      </div>
+    </section>
+
+
+
+    <!-- Section 8: Features & Background Operation -->
     <section class="ways" id="ways" aria-labelledby="waysTitle">
       <div class="fork">
         <div class="head reveal">
           <div class="mono">Inside ClipoTxt</div>
           <h2 class="serif" id="waysTitle">
-            One free app, two <em>core workflows.</em>
+            Runs quietly in the background. <em>Always ready.</em>
           </h2>
           <p>
-            Runs silently in your Windows system tray for instant clipboard
-            extraction, with a full local workspace for capture history and
-            hardware benchmarks.
+            Automatic screenshot detection, local OCR processing, background monitoring with 0% idle CPU, Ctrl + Alt + O global toggle, and local SQLite history archive.
           </p>
         </div>
         <div class="gap"></div>
@@ -1000,29 +1079,6 @@
       aria-label="Now and where it is heading"
     ></section>
     <section class="faqsec" id="faq" aria-label="Questions"></section>
-    <section class="fbsec" id="feedback" aria-labelledby="fbTitle">
-      <div class="fb-inner">
-        <div class="fb-kick">Feedback</div>
-        <h2 id="fbTitle">Tell us what <em>to fix.</em></h2>
-        <p class="fb-lede">
-          Something broke, something is missing, or you got stuck? Say it here,
-          in your own words.
-        </p>
-        <div class="fb-card" data-nus-feedback-form="landing" data-hide-pill>
-          <noscript
-            ><p class="fb-lede">
-              This form needs JavaScript. You can email Bharath at
-              <a
-                href="mailto:bharathtommandru1@gmail.com"
-                style="color: inherit"
-                >bharathtommandru1@gmail.com</a
-              >
-              instead.
-            </p></noscript
-          >
-        </div>
-      </div>
-    </section>
     <section class="endsec full" id="start" aria-label="Get started">
       <noscript>
         <div class="nos">
@@ -1045,6 +1101,41 @@
           </p>
         </div>
       </noscript>
+    </section>
+    <section class="fbsec" id="feedback" aria-labelledby="fbTitle">
+      <div class="fb-inner">
+        <div class="fb-kick">Feedback &amp; Community</div>
+        <h2 id="fbTitle">Tell us what <em>to improve.</em></h2>
+        <p class="fb-lede">
+          Something broke, something is missing, or you got stuck? Say it here,
+          in your own words.
+        </p>
+        <div class="fb-card" data-nus-feedback-form="landing" data-hide-pill>
+          <noscript
+            ><p class="fb-lede">
+              This form needs JavaScript. You can email Bharath at
+              <a
+                href="mailto:bharathtommandru1@gmail.com"
+                style="color: inherit"
+                >bharathtommandru1@gmail.com</a
+              >
+              instead.
+            </p></noscript
+          >
+        </div>
+        <div class="founder-community-card">
+          <div class="fc-badge">Founder &amp; Community Message</div>
+          <h3>ClipoTxt — <em>Founded by Bharath Thommandru.</em></h3>
+          <p class="fc-quote">
+            "ClipoTxt is free to use and built to make screenshot-to-text workflows easier for everyone. Found it useful? Share it with your community or create a short Reel showing how you use it. Your feedback and support help the project grow."
+          </p>
+          <div class="fc-author">&mdash; Bharath Thommandru &bull; Creator of ClipoTxt</div>
+          <div class="fc-actions">
+            <a class="btn solid" href="#start">Download ClipoTxt Free</a>
+            <a class="btn ghost" href="mailto:bharathtommandru1@gmail.com">Send Direct Feedback</a>
+          </div>
+        </div>
+      </div>
     </section>
     <footer class="sitefoot" id="footer">
       <noscript
@@ -1143,7 +1234,7 @@
         radius: 0.215,
         nodes: [
           { x: 0.36, y: 0.092 },
-          { x: 0.747, y: 0.309 },
+          { x: 0.747, y: 0.37 },
           { x: 0.19, y: 0.492 },
           { x: 0.696, y: 0.509 },
         ],

@@ -95,8 +95,8 @@
     if(y<start-H*.15||y>end+H*.1||mode==='c'){layer.style.visibility='hidden';return;}
     layer.style.visibility='';
     const origin={x:sourceX,y:sourceY-y},dest={x:forkX,y:orbY-y};
-    const side=W<640?W-26:Math.min(W-70,sourceX);
-    const bend1={x:side,y:origin.y+H*.18},bend2={x:side,y:dest.y-H*.18};
+    const side=W<640?W-26:Math.max(W*0.84, Math.min(W-50, sourceX+160));
+    const bend1={x:side,y:origin.y+H*.22},bend2={x:side,y:dest.y-10};
     const t=ease(p,0,1),point=curve(origin,bend1,bend2,dest,t);
     const alpha=ease(p,0,.10)*(1-ease(p,.72,1));
     if(mode==='a'){

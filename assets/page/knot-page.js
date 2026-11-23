@@ -311,7 +311,81 @@
         "- **Zero Subscriptions:** ClipoTxt is completely free for both personal and commercial use.\n" +
         "- **No Credit Cards or Accounts:** No sign-up, no login, no paywalls.\n" +
         "- **No Cloud API Bills:** All neural OCR weights run 100% locally on your CPU.\n\n" +
-        "👉 [Download ClipoTxt v1.0.3 Installer](#ways)"
+        "👉 [Download ClipoTxt v1.0.3 Installer](#start)"
+      );
+    }
+
+    // 3b. Token-Consumption Benefit & Image Tokens
+    if (
+      anyMatch(q, [
+        "token",
+        "tokens",
+        "save token",
+        "token consumption",
+        "image token",
+        "image tokens",
+        "token savings",
+        "reduce tokens",
+        "cost token",
+      ])
+    ) {
+      return (
+        "### Token Efficiency with ClipoTxt\n\n" +
+        "When you upload screenshots directly to vision AI models, image processing may consume additional image-input tokens or visual rate limits depending on the provider.\n\n" +
+        "- **Local Extraction:** ClipoTxt processes the screenshot locally on your CPU into clean text.\n" +
+        "- **Avoid Unnecessary Image Uploads:** If you only need the text, code snippet, or table, paste the text directly and avoid sending raw pixels.\n" +
+        "- **Standard Text Input:** You continue using normal text input. Pasted text still consumes normal text tokens, but you save on image-input overhead.\n\n" +
+        "*ClipoTxt does not promise fixed token savings or claim to bypass AI limits—it simply gives you a practical, local way to send text instead of pixels.*"
+      );
+    }
+
+    // 3c. Text-Only Models & OpenCode & Local LLMs
+    if (
+      anyMatch(q, [
+        "opencode",
+        "text-only",
+        "text only",
+        "without vision",
+        "no vision",
+        "local llm",
+        "ollama",
+        "lm studio",
+        "visionless",
+        "text model",
+      ])
+    ) {
+      return (
+        "### Bridge for Text-Only Models & OpenCode\n\n" +
+        "Many models available through OpenCode and locally running LLM environments (like Ollama or LM Studio) do not support vision or image inputs.\n\n" +
+        "ClipoTxt bridges this gap through the standard clipboard:\n\n" +
+        "**Screenshot &rarr; Local OCR &rarr; Clean Text &rarr; Clipboard &rarr; Text-only Model**\n\n" +
+        "1. Press <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> to capture.\n" +
+        "2. ClipoTxt extracts clean text and structured Markdown locally on your CPU.\n" +
+        "3. Press <kbd>Ctrl</kbd> + <kbd>V</kbd> inside your text-only model or local LLM.\n\n" +
+        "This lets text-only models work with screenshot-derived content without requiring native image-input support."
+      );
+    }
+
+    // 3d. 5-Step Desktop Workflow & Automatic OCR
+    if (
+      anyMatch(q, [
+        "workflow",
+        "extract button",
+        "how to extract",
+        "how to use",
+        "5 steps",
+        "steps",
+        "how it works",
+      ])
+    ) {
+      return (
+        "### Actual ClipoTxt 5-Step Workflow:\n\n" +
+        "1. **Capture:** Press <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>.\n" +
+        "2. **Automatic Detection:** ClipoTxt detects the screenshot on your clipboard instantly.\n" +
+        "3. **Local OCR:** RapidOCR PP-OCRv4 processes the bitmap locally on your CPU into clean Markdown.\n" +
+        "4. **Instant Clipboard:** Extracted text is copied back to the clipboard automatically.\n" +
+        "5. **Paste Anywhere:** Press <kbd>Ctrl</kbd> + <kbd>V</kbd> in your preferred tool.\n\n" +
+        "*There is no 'Extract Text' button to click—OCR triggers automatically upon screenshot capture!*"
       );
     }
 
@@ -827,7 +901,7 @@
           const controller = new AbortController();
           const timeoutId = setTimeout(() => controller.abort(), 1200);
           const systemPrompt =
-            "You are the official ClipoTxt assistant. ClipoTxt is a 100% free, local-first on-device Windows OCR utility created by Bharath Thommandru. It captures with Win+Shift+S, extracts text with RapidOCR PP-OCRv4 CPU in ~600-800ms, formats Smart Format Markdown, and pastes with Ctrl+V. Global toggle hotkey is Ctrl+Alt+O. History is stored in SQLite WAL. Zero telemetry, zero cloud calls, 100% offline. Be concise, helpful, format with Markdown.";
+            "You are the official ClipoTxt assistant. ClipoTxt is a 100% free, local-first on-device Windows OCR utility created by Bharath Thommandru. Positioning: Turn any screenshot into clean, usable text. Tagline: Capture. Extract. Paste. It captures with Win+Shift+S, detects automatically without CPU polling, extracts text with RapidOCR PP-OCRv4 CPU in ~600-800ms, formats clean Markdown, and pastes with Ctrl+V. Solves image-input token overhead in vision AI tools and serves as a practical bridge for text-only models in OpenCode and local LLM environments (Ollama, LM Studio). Global toggle hotkey is Ctrl+Alt+O. History is stored in SQLite WAL. Zero telemetry, zero cloud calls, 100% offline. Be concise, helpful, format with Markdown.";
           const messages = [
             { role: "system", content: systemPrompt },
             ...chatHistory.slice(-6),
